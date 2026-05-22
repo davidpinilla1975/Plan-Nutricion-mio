@@ -75,6 +75,7 @@ Proteína mantenida alta (1,9-2,1 g/kg) para preservar músculo en déficit a lo
 | **M3** | Batido rápido: 25 g whey + agua + ½ plátano. Bol: 40 g arroz cocido + 200 ml leche desnatada + canela + 1 scoop whey (**sin pasas**) | 440 · 50 · 45 · 6 |
 | **M4** | Batido: 25 g whey + 200 ml leche desnatada + ½ plátano. 1 tortita (20 g avena + 2 claras) + 100 g yogur griego 0% | 430 · 45 · 40 · 7 |
 | **M5** | Batido: 25 g whey + 200 ml leche desnatada. Wrap pequeño (40 g) + 70 g pollo plancha + tomate + 10 g hummus (**sin aguacate**) | 450 · 45 · 45 · 9 |
+| **M6** | Batido: 25 g whey + 250 ml leche desnatada + ½ plátano. Tostada: 1 rebanada integral + 60 g queso fresco batido + 40 g pavo + tomate + orégano | 450 · 48 · 45 · 7 |
 
 ### Cena (21:00) — ~550 kcal · 42 P · 45 CH · 20 G
 
@@ -104,6 +105,9 @@ Proteína mantenida alta (1,9-2,1 g/kg) para preservar músculo en déficit a lo
 | **DD1** | Bowl: 200 g yogur griego 0% + 30 g avena + 1 scoop whey + 80 g arándanos + canela | 450 · 50 · 50 · 5 |
 | **DD2** | 3 huevos revueltos + 50 g pavo + espinacas + 1 tostada integral + tomate | 430 · 38 · 25 · 22 |
 | **DD3** | Batido completo: 1 scoop whey + 250 ml leche desnatada + 30 g avena + 1 plátano | 440 · 35 · 60 · 5 |
+| **DD4** | 1 tostada integral + 100 g queso cottage + 2 huevos a la plancha + tomate + café con leche desnatada | 450 · 42 · 25 · 18 |
+| **DD5** | Pancakes proteicos: 30 g avena + 3 claras + 1 huevo + 1 scoop whey + canela. Topping: 100 g yogur griego 0% + 50 g frutos rojos (**sin miel**) | 440 · 50 · 35 · 8 |
+| **DD6** | Tortilla magra: 4 claras + 1 huevo + 40 g jamón serrano magro + espinacas + 1 tostada integral + tomate | 430 · 45 · 25 · 14 |
 
 ### Comida descanso (~450 kcal · 45 P · 40 CH · 12 G)
 
@@ -113,6 +117,8 @@ Proteína mantenida alta (1,9-2,1 g/kg) para preservar músculo en déficit a lo
 | **CD2** | 110 g salmón + 30 g quinoa cruda + brócoli al vapor + manzana | 450 · 35 · 35 · 18 |
 | **CD3** | 30 g lentejas crudas + 80 g bonito natural + 80 g pollo + verduras sofritas + 5 ml AOVE | 450 · 52 · 30 · 14 |
 | **CD4** | Tortilla francesa: 3 huevos + 80 g jamón serrano magro + ensalada completa + ½ tostada + 5 ml AOVE | 460 · 45 · 25 · 22 |
+| **CD5** | Wok ligero: 130 g pollo o ternera magra + brócoli + pimiento + zanahoria + champiñones + 30 g noodles crudos + salsa soja baja en sal + sésamo + 1 fruta | 460 · 45 · 40 · 10 |
+| **CD6** | Ensalada potente: 130 g atún natural escurrido + 50 g cuscús crudo + 1 huevo cocido + lechuga + tomate + pepino + 40 g maíz + 5 ml AOVE + 1 fruta | 470 · 48 · 42 · 12 |
 
 ### Cena descanso (~600 kcal · 50 P · 45 CH · 22 G)
 
@@ -122,30 +128,52 @@ Proteína mantenida alta (1,9-2,1 g/kg) para preservar músculo en déficit a lo
 | **NDC2** | 160 g pechuga rellena queso fresco + 60 g cuscús crudo + verduras asadas. Postre: 200 g yogur griego 0% | 620 · 55 · 50 · 18 |
 | **NDC3** | Tortilla: 3 huevos + 2 claras + 100 g espinacas + 25 g feta + 130 g patata + tomate. Postre: 200 g cottage + frutos rojos | 610 · 52 · 35 · 25 |
 | **NDC4** | Pizza proteica: 50 g harina integral + 80 g yogur griego (base) + tomate + 70 g mozzarella ligera + 100 g pollo + orégano. Postre: 150 g yogur griego 0% | 620 · 55 · 45 · 18 |
+| **NDC5** | Wok: 150 g gambas + 80 g tofu firme + brócoli + pimientos + 30 g arroz crudo + soja baja en sal + sésamo. Postre: 200 g yogur griego 0% + canela | 600 · 55 · 40 · 18 |
+| **NDC6** | Salmón al horno con verduras: 150 g salmón + 200 g espárragos trigueros + 100 g patata cocida + 5 ml AOVE. Postre: 150 g cottage + frutos rojos | 610 · 50 · 35 · 26 |
 
 ---
 
 ## DOMINGO TIRADA LARGA (14 km) · 2.500 kcal · 4 ingestas
 
-### Desayuno pre-tirada (10:00, 90-120 min antes) — ~650 kcal · 38 P · 100 CH · 8 G
+### Desayuno pre-tirada (10:00, 90-120 min antes) — ~650 kcal · 40 P · 100 CH · 8 G
 
-70 g avena + 250 ml leche desnatada + 1 scoop whey + 1 plátano + 5 g miel + canela
+| | Receta | kcal · P · CH · G |
+|---|---|---|
+| **DOM-D1** | Porridge cargado: 70 g avena + 250 ml leche desnatada + 1 scoop whey + 1 plátano + 5 g miel + canela | 650 · 38 · 100 · 8 |
+| **DOM-D2** | 2 tostadas integrales + 20 g miel + 1 plátano + batido: 1 scoop whey + 250 ml leche desnatada + café | 650 · 38 · 105 · 6 |
+| **DOM-D3** | Pancakes pre-running: 50 g avena + 3 claras + 1 huevo + 1 plátano + 1 scoop whey + 10 g miel. Topping: 80 g yogur griego 0% | 650 · 50 · 90 · 8 |
+| **DOM-D4** | Sándwich + zumo: 2 rebanadas pan integral + 40 g pavo + 1 huevo cocido + tomate + 1 plátano + 200 ml zumo natural de naranja + 1 scoop whey en agua | 650 · 45 · 95 · 8 |
+| **DOM-D5** | Bowl griego cargado: 250 g yogur griego 0% + 60 g avena + 1 plátano + 30 g pasas + 10 g miel + canela | 650 · 35 · 110 · 6 |
+| **DOM-D6** | Líquido (si nervios pre-carrera): 2 scoops whey + 400 ml leche desnatada + 70 g avena + 2 plátanos + 10 g miel + canela | 660 · 60 · 95 · 8 |
 
 ### Durante tirada (cada 35-40 min)
 
-1 gel deportivo (≈100 kcal · 25 g CH) o 3 dátiles. Máximo 1-2 geles en total.
+1 gel deportivo (≈100 kcal · 25 g CH) o 3 dátiles. Máximo 1-2 geles en total. Electrolitos en agua.
 
 ### Post-tirada inmediato (≤30 min) — ~400 kcal · 35 P · 55 CH · 4 G
 
-Batido recovery: 30 g whey + 200 ml leche desnatada + 1 plátano + 10 g miel
+| | Receta | kcal · P · CH · G |
+|---|---|---|
+| **POST-1** | Batido recovery: 30 g whey + 200 ml leche desnatada + 1 plátano + 10 g miel | 400 · 35 · 55 · 4 |
+| **POST-2** | Bowl rápido: 200 g yogur griego 0% + 1 scoop whey + 1 plátano + 30 g avena + canela | 400 · 50 · 50 · 4 |
+| **POST-3** | Sándwich rápido: 1 tostada + 60 g pavo + 1 huevo cocido + batido 25 g whey + 250 ml leche desnatada | 400 · 50 · 35 · 8 |
 
-### Comida (15:00) — ~750 kcal · 45 P · 100 CH · 14 G
+### Comida (15:00) — ~750 kcal · 48 P · 105 CH · 14 G
 
-150 g pollo o ternera magra + 90 g arroz/pasta crudo + verduras asadas + 5 ml AOVE + 1 fruta
+| | Receta | kcal · P · CH · G |
+|---|---|---|
+| **DOM-C1** | 150 g pollo + 90 g basmati crudo + verduras asadas + 5 ml AOVE + 1 fruta | 750 · 50 · 105 · 12 |
+| **DOM-C2** | Pasta boloñesa: 90 g pasta integral cruda + 150 g pavo picado + tomate + cebolla + zanahoria + 15 g parmesano + 1 fruta | 760 · 50 · 110 · 12 |
+| **DOM-C3** | 130 g salmón + 60 g arroz crudo + 150 g boniato asado + brócoli + 1 fruta | 770 · 45 · 110 · 18 |
+| **DOM-C4** | Bowl ternera-arroz: 130 g solomillo + 90 g basmati crudo + 50 g edamames + ¼ aguacate + salsa soja + jengibre + piña | 760 · 48 · 105 · 16 |
+| **DOM-C5** | Hamburguesa pavo (con pan): 150 g pavo picado + 1 pan hamburguesa integral + 200 g patata asada + ensalada + 1 fruta | 750 · 45 · 100 · 14 |
+| **DOM-C6** | Wok ternera-noodles: 130 g ternera magra + 80 g noodles crudos + brócoli + pimiento + zanahoria + soja + sésamo + 1 fruta | 760 · 45 · 105 · 14 |
 
-### Cena (21:00) — ~550 kcal
+### Cena domingo (21:00) — ~550 kcal
 
-Cualquier receta N1-N8 a porción de día gym.
+Mismas 6 opciones recomendadas del día gym **a porción de día gym** (no subir cantidades):
+
+- **N1** salmón con boniato · **N2** tortilla espinacas-patata · **N3** pechuga rellena · **N4** wok gambas-tofu · **N5** pizza proteica · **N6** lubina con verduras
 
 **Suma domingo**: 650 + 120 (gel) + 400 + 750 + 550 = **~2.470 kcal** ✓
 
