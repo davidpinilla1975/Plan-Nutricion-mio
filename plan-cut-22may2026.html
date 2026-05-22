@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Nutrición Cut Ligero · 22-may-2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #7c2d12 0%, #991b1b 100%);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  header h1 { font-size: 2.2em; margin-bottom: 8px; letter-spacing: -0.5px; }
+  header p { opacity: 0.85; font-size: 1em; }
+  header .revised-badge {
+    display: inline-block;
+    background: rgba(251, 146, 60, 0.2);
+    border: 1px solid #fb923c;
+    color: #fed7aa;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78em;
+    margin-top: 10px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  .stat {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-value { font-size: 1.6em; font-weight: 700; color: #fb923c; }
+  .stat-old { font-size: 0.72em; color: #64748b; text-decoration: line-through; margin-top: 2px; }
+  .stat-label { font-size: 0.78em; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .day-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+  }
+  .day-card {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 18px 20px;
+    border-left: 4px solid;
+  }
+  .day-card.training { border-left-color: #3b82f6; }
+  .day-card.long-run { border-left-color: #f59e0b; }
+  .day-card.rest { border-left-color: #10b981; }
+  .day-card h3 { font-size: 1.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .day-card .kcal { font-size: 1.8em; font-weight: 700; color: #f1f5f9; }
+  .day-card .desc { font-size: 0.85em; color: #94a3b8; line-height: 1.5; margin-top: 6px; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    flex: 1;
+    min-width: 140px;
+    padding: 16px 20px;
+    background: #1e293b;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    color: #cbd5e1;
+    transition: all 0.25s;
+    text-align: center;
+  }
+  .tab:hover { border-color: #fb923c; transform: translateY(-2px); }
+  .tab.active {
+    background: linear-gradient(135deg, #fb923c, #ef4444);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 15px rgba(251,146,60,0.4);
+  }
+  .tab-icon { font-size: 1.5em; display: block; margin-bottom: 4px; }
+
+  .tab-header {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    border-left: 4px solid #fb923c;
+  }
+  .tab-header h2 { font-size: 1.4em; margin-bottom: 6px; }
+  .tab-header p { color: #94a3b8; font-size: 0.92em; }
+
+  .day-divider {
+    margin: 30px 0 16px 0;
+    padding: 10px 16px;
+    background: #0f172a;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 700;
+    color: #cbd5e1;
+    border-left: 4px solid;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .day-divider.gym { border-left-color: #3b82f6; }
+  .day-divider.rest { border-left-color: #10b981; }
+  .day-divider.run { border-left-color: #f59e0b; }
+  .day-divider:first-child { margin-top: 0; }
+  .day-divider small { font-weight: 400; color: #94a3b8; text-transform: none; letter-spacing: 0; font-size: 0.85em; margin-left: 10px; }
+
+  .recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+  }
+  .recipe {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .recipe:hover {
+    transform: translateY(-3px);
+    border-color: #fb923c;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  .recipe-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .recipe-code {
+    background: linear-gradient(135deg, #fb923c, #ef4444);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75em;
+    font-weight: 700;
+  }
+  .recipe-code.rest { background: linear-gradient(135deg, #10b981, #059669); }
+  .recipe-code.run { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .recipe-title {
+    font-size: 1.08em;
+    font-weight: 600;
+    color: #f1f5f9;
+    line-height: 1.3;
+  }
+  .recipe-body {
+    color: #cbd5e1;
+    font-size: 0.9em;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+  .macros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid #334155;
+  }
+  .macro {
+    text-align: center;
+    padding: 6px 4px;
+    background: #0f172a;
+    border-radius: 6px;
+  }
+  .macro-value { font-size: 0.95em; font-weight: 700; color: #60a5fa; }
+  .macro-label { font-size: 0.68em; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.3px; }
+  .macro.kcal .macro-value { color: #fb923c; }
+  .macro.p .macro-value { color: #ef4444; }
+  .macro.c .macro-value { color: #10b981; }
+  .macro.g .macro-value { color: #a855f7; }
+
+  .tip-box {
+    background: linear-gradient(135deg, #0c4a6e 0%, #1e3a8a 100%);
+    border-left: 4px solid #38bdf8;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
+  .tip-box.warn {
+    background: linear-gradient(135deg, #422006 0%, #78350f 100%);
+    border-left-color: #f59e0b;
+  }
+  .tip-box.danger {
+    background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 100%);
+    border-left-color: #ef4444;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .rule {
+    background: #1e293b;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border-left: 3px solid #ef4444;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+  .rule b { color: #fb923c; }
+
+  .content { display: none; }
+  .content.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #64748b;
+    font-size: 0.85em;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.6em; }
+    .tab { min-width: 0; padding: 12px 8px; font-size: 0.85em; }
+    .recipes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Plan Nutrición · Cut Ligero</h1>
+    <p>51 años · 174 cm · 67 kg · 13% grasa · Objetivo: volver a 65 kg / 12%</p>
+    <div class="revised-badge">Revisado 22-may-2026 · Revertir +2,5 kg / +3 cm cintura en 15 días</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value">2.100</div><div class="stat-old">antes 2.500</div><div class="stat-label">kcal día gym</div></div>
+    <div class="stat"><div class="stat-value">2.500</div><div class="stat-old">antes 2.800</div><div class="stat-label">kcal domingo</div></div>
+    <div class="stat"><div class="stat-value">1.500</div><div class="stat-old">antes 2.000</div><div class="stat-label">kcal descanso</div></div>
+    <div class="stat"><div class="stat-value">140 g</div><div class="stat-old">antes 150</div><div class="stat-label">Proteína (2,1 g/kg)</div></div>
+    <div class="stat"><div class="stat-value">4 / 3</div><div class="stat-label">Ingestas (gym / descanso)</div></div>
+  </div>
+
+  <div class="day-types">
+    <div class="day-card training">
+      <h3>Día gym (L, Ma, J, V)</h3>
+      <div class="kcal">2.100 kcal</div>
+      <div class="desc">Oficina + 1 h fuerza + 30' aeróbico. <b>4 ingestas</b>. Déficit −310 kcal sobre TDEE (2.410).</div>
+    </div>
+    <div class="day-card long-run">
+      <h3>Domingo tirada larga</h3>
+      <div class="kcal">2.500 kcal</div>
+      <div class="desc">14 km carrera (~1.000 kcal). <b>Desayuno cargado de CH</b> + gel durante + recovery post + comida y cena normales.</div>
+    </div>
+    <div class="day-card rest">
+      <h3>Día descanso (Mi, Sa)</h3>
+      <div class="kcal">1.500 kcal</div>
+      <div class="desc">Solo oficina sedentaria. <b>SIN merienda</b> (3 ingestas). Si hambre real: 1 yogur 0% con canela (90 kcal). Nada más.</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <b>Diagnóstico:</b> el TDEE real con tu actividad (oficina + gym + carrera, sin pasos extra) es ~2.290 kcal/día de media, no 2.500. El plan revisado de mayo seguía 100 kcal por encima de mantenimiento. Con un déficit de ~290 kcal/día durante 4 semanas se esperan <b>−1,5 a −2 kg</b> (kg inicial de agua/glucógeno + ~500 g grasa pura). Reevaluar el 19-jun-2026.
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="desayuno"><span class="tab-icon">🍳</span>Desayuno</div>
+    <div class="tab" data-tab="comida"><span class="tab-icon">🍽️</span>Comida</div>
+    <div class="tab" data-tab="merienda"><span class="tab-icon">🥤</span>Merienda</div>
+    <div class="tab" data-tab="cena"><span class="tab-icon">🌙</span>Cena</div>
+    <div class="tab" data-tab="reglas"><span class="tab-icon">📋</span>Reglas</div>
+  </div>
+
+  <!-- DESAYUNO -->
+  <div class="content active" id="desayuno">
+    <div class="tab-header">
+      <h2>Desayuno — 8:30</h2>
+      <p>Primera dosis de proteína del día. Cantidades por tipo de día.</p>
+    </div>
+
+    <div class="day-divider gym">Día gym <small>~500 kcal · 35 P · 55 CH · 13 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">D1</span><div class="recipe-title">Porridge ligero plátano</div></div><div class="recipe-body">40 g avena + 250 ml leche desnatada + 1 scoop whey (30 g) + 1 plátano + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">500</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">60</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">D2</span><div class="recipe-title">Tostada aguacate y huevo</div></div><div class="recipe-body">1 rebanada pan centeno (40 g) + ¼ aguacate (40 g) + 2 huevos revueltos + 30 g pavo + tomate + café con leche desnatada.</div><div class="macros"><div class="macro kcal"><div class="macro-value">500</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">32</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">22</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">D3</span><div class="recipe-title">Bowl griego con granola</div></div><div class="recipe-body">250 g yogur griego 0% + 30 g granola casera + 1 plátano + arándanos + canela. <b>Sin miel ni mantequilla cacahuete.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">480</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">30</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">65</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">9</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">D4</span><div class="recipe-title">Tortitas avena y claras</div></div><div class="recipe-body">30 g avena + 3 claras + 1 huevo + ½ plátano + 1 scoop whey + canela. Topping: 100 g yogur griego 0% (sin miel ni nueces).</div><div class="macros"><div class="macro kcal"><div class="macro-value">490</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">40</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">10</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">D5</span><div class="recipe-title">Revuelto magro con tostada</div></div><div class="recipe-body">2 huevos + 1 clara + 40 g pavo + espinacas + 1 tostada integral + tomate + 5 ml AOVE.</div><div class="macros"><div class="macro kcal"><div class="macro-value">490</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">25</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">22</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">D6</span><div class="recipe-title">Batido prisa</div></div><div class="recipe-body">1 scoop whey + 250 ml leche desnatada + 30 g avena + 1 plátano (sin extras).</div><div class="macros"><div class="macro kcal"><div class="macro-value">470</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">60</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">6</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="day-divider rest">Día descanso <small>~450 kcal · 45 P · 50 CH · 6 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">DD1</span><div class="recipe-title">Bowl proteico con avena</div></div><div class="recipe-body">200 g yogur griego 0% + 30 g avena + 1 scoop whey + 80 g arándanos + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">50</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">5</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">DD2</span><div class="recipe-title">Revuelto cargado de pavo</div></div><div class="recipe-body">3 huevos revueltos + 50 g pavo + espinacas + 1 tostada integral + tomate.</div><div class="macros"><div class="macro kcal"><div class="macro-value">430</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">38</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">25</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">22</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">DD3</span><div class="recipe-title">Batido completo (prisa)</div></div><div class="recipe-body">1 scoop whey + 250 ml leche desnatada + 30 g avena + 1 plátano.</div><div class="macros"><div class="macro kcal"><div class="macro-value">440</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">60</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">5</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">DD4</span><div class="recipe-title">Tostada con cottage y huevo</div></div><div class="recipe-body">1 tostada integral + 100 g queso cottage + 2 huevos a la plancha + tomate + café con leche desnatada.</div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">42</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">25</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">DD5</span><div class="recipe-title">Pancakes proteicos con frutos rojos</div></div><div class="recipe-body">30 g avena + 3 claras + 1 huevo + 1 scoop whey + canela. Topping: 100 g yogur griego 0% + 50 g frutos rojos (sin miel).</div><div class="macros"><div class="macro kcal"><div class="macro-value">440</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">DD6</span><div class="recipe-title">Tortilla magra con jamón</div></div><div class="recipe-body">4 claras + 1 huevo + 40 g jamón serrano magro + espinacas + 1 tostada integral + tomate.</div><div class="macros"><div class="macro kcal"><div class="macro-value">430</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">25</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">14</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="day-divider run">Domingo tirada (90-120 min antes) <small>~650 kcal · 40 P · 100 CH · 8 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-D1</span><div class="recipe-title">Porridge cargado pre-running</div></div><div class="recipe-body">70 g avena + 250 ml leche desnatada + 1 scoop whey + 1 plátano + 5 g miel + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">650</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">38</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">100</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-D2</span><div class="recipe-title">Tostadas con miel y batido</div></div><div class="recipe-body">2 tostadas integrales + 20 g miel + 1 plátano + batido (1 scoop whey + 250 ml leche desnatada) + café.</div><div class="macros"><div class="macro kcal"><div class="macro-value">650</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">38</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">105</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">6</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-D3</span><div class="recipe-title">Pancakes pre-running</div></div><div class="recipe-body">50 g avena + 3 claras + 1 huevo + 1 plátano + 1 scoop whey + 10 g miel. Topping: 80 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">650</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">90</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-D4</span><div class="recipe-title">Sándwich + zumo natural</div></div><div class="recipe-body">2 rebanadas pan integral + 40 g pavo + 1 huevo cocido + tomate + 1 plátano + 200 ml zumo natural naranja + 1 scoop whey en agua.</div><div class="macros"><div class="macro kcal"><div class="macro-value">650</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">95</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-D5</span><div class="recipe-title">Bowl griego cargado</div></div><div class="recipe-body">250 g yogur griego 0% + 60 g avena + 1 plátano + 30 g pasas + 10 g miel + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">650</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">110</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">6</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-D6</span><div class="recipe-title">Líquido (nervios pre-carrera)</div></div><div class="recipe-body">2 scoops whey + 400 ml leche desnatada + 70 g avena + 2 plátanos + 10 g miel + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">660</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">60</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">95</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- COMIDA -->
+  <div class="content" id="comida">
+    <div class="tab-header">
+      <h2>Comida — 13:30</h2>
+      <p>Pre-entreno los días de gym (2 h antes). Llena glucógeno.</p>
+    </div>
+
+    <div class="day-divider gym">Día gym (pre-entreno) <small>~600 kcal · 40 P · 75 CH · 12 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C1</span><div class="recipe-title">Pollo al limón con basmati</div></div><div class="recipe-body">130 g pollo marinado (limón, ajo, pimentón) Cosori 180° 18' + 70 g basmati crudo + pimientos y calabacín asados + 5 ml AOVE + manzana.</div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">42</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">78</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C2</span><div class="recipe-title">Salmón teriyaki con quinoa</div></div><div class="recipe-body">110 g salmón Cosori 180° 12' teriyaki ligero + 50 g quinoa cruda + brócoli vapor + manzana.</div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">60</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C3</span><div class="recipe-title">Pasta boloñesa de pavo</div></div><div class="recipe-body">70 g pasta integral cruda + 130 g pavo picado + tomate natural + cebolla + zanahoria + 10 g parmesano + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">42</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">70</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C4</span><div class="recipe-title">Bowl arroz y ternera magra</div></div><div class="recipe-body">100 g solomillo + 70 g basmati crudo + 50 g edamames + salsa soja baja sal + jengibre + piña. <b>Sin aguacate.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">42</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">75</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C5</span><div class="recipe-title">Lentejas con arroz y bonito</div></div><div class="recipe-body">40 g lentejas crudas + 40 g arroz crudo + 80 g bonito natural escurrido + 80 g pollo + verduras sofritas + 5 ml AOVE.</div><div class="macros"><div class="macro kcal"><div class="macro-value">620</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">65</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">14</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C6</span><div class="recipe-title">Hamburguesa pavo con patata</div></div><div class="recipe-body">130 g pavo picado + cebolla + especias (Cosori 180° 12') + 180 g patata asada + ensalada. <b>Sin pan ni plátano.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">580</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">38</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">55</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C7</span><div class="recipe-title">Wok ternera con noodles</div></div><div class="recipe-body">100 g ternera magra + 60 g noodles crudos + brócoli + zanahoria + pimiento + soja + sésamo.</div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">38</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">70</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">C8</span><div class="recipe-title">Merluza al horno con patata</div></div><div class="recipe-body">150 g merluza al horno <b>sin rebozar</b> + 200 g patata asada + ensalada de tomate + 5 ml AOVE.</div><div class="macros"><div class="macro kcal"><div class="macro-value">580</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">38</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">55</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">14</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="day-divider rest">Día descanso <small>~450 kcal · 45 P · 40 CH · 12 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">CD1</span><div class="recipe-title">Pollo con basmati ligero</div></div><div class="recipe-body">130 g pollo + 40 g basmati crudo + ensalada generosa + 5 ml AOVE + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">460</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">42</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">CD2</span><div class="recipe-title">Salmón con quinoa</div></div><div class="recipe-body">110 g salmón + 30 g quinoa cruda + brócoli al vapor + manzana.</div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">CD3</span><div class="recipe-title">Lentejas con bonito y pollo</div></div><div class="recipe-body">30 g lentejas crudas + 80 g bonito natural + 80 g pollo + verduras sofritas + 5 ml AOVE.</div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">52</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">30</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">14</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">CD4</span><div class="recipe-title">Tortilla francesa con ensalada</div></div><div class="recipe-body">3 huevos + 80 g jamón serrano magro + ensalada completa + ½ tostada + 5 ml AOVE.</div><div class="macros"><div class="macro kcal"><div class="macro-value">460</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">25</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">22</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">CD5</span><div class="recipe-title">Wok ligero de pollo</div></div><div class="recipe-body">130 g pollo o ternera magra + brócoli + pimiento + zanahoria + champiñones + 30 g noodles crudos + soja baja sal + sésamo + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">460</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">40</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">10</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">CD6</span><div class="recipe-title">Ensalada potente atún</div></div><div class="recipe-body">130 g atún natural + 50 g cuscús crudo + 1 huevo cocido + lechuga + tomate + pepino + 40 g maíz + 5 ml AOVE + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">470</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">48</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">42</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="day-divider run">Domingo (15:00, post-tirada) <small>~750 kcal · 48 P · 105 CH · 14 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-C1</span><div class="recipe-title">Pollo con basmati cargado</div></div><div class="recipe-body">150 g pollo + 90 g basmati crudo + verduras asadas + 5 ml AOVE + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">750</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">105</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-C2</span><div class="recipe-title">Pasta boloñesa cargada</div></div><div class="recipe-body">90 g pasta integral cruda + 150 g pavo picado + tomate + cebolla + zanahoria + 15 g parmesano + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">760</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">110</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">12</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-C3</span><div class="recipe-title">Salmón con boniato y arroz</div></div><div class="recipe-body">130 g salmón + 60 g arroz crudo + 150 g boniato asado + brócoli + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">770</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">110</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-C4</span><div class="recipe-title">Bowl ternera-arroz</div></div><div class="recipe-body">130 g solomillo + 90 g basmati crudo + 50 g edamames + ¼ aguacate + salsa soja + jengibre + piña.</div><div class="macros"><div class="macro kcal"><div class="macro-value">760</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">48</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">105</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">16</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-C5</span><div class="recipe-title">Hamburguesa pavo con pan</div></div><div class="recipe-body">150 g pavo picado + 1 pan hamburguesa integral + 200 g patata asada + ensalada + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">750</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">100</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">14</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">DOM-C6</span><div class="recipe-title">Wok ternera-noodles</div></div><div class="recipe-body">130 g ternera magra + 80 g noodles crudos + brócoli + pimiento + zanahoria + soja + sésamo + 1 fruta.</div><div class="macros"><div class="macro kcal"><div class="macro-value">760</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">105</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">14</div><div class="macro-label">G</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- MERIENDA -->
+  <div class="content" id="merienda">
+    <div class="tab-header">
+      <h2>Merienda — 17:30 / Post-tirada domingo</h2>
+      <p>Solo días de entreno o post-carrera. Batido ≤30 min + sólido 30-45 min después.</p>
+    </div>
+
+    <div class="tip-box danger">
+      <b>Día descanso (Mi, Sa): NO HAY MERIENDA.</b> Si tienes hambre real: 1 yogur griego 0% con canela (90 kcal). Nada más.
+    </div>
+
+    <div class="day-divider gym">Día gym (post-entreno) <small>~450 kcal · 45 P · 50 CH · 8 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">M1</span><div class="recipe-title">Batido + tostada pavo</div></div><div class="recipe-body"><b>Batido:</b> 25 g whey + 250 ml leche desnatada + ½ plátano. <b>45' después:</b> 1 tostada integral + 50 g pavo + tomate. <b>Sin aguacate.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">50</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">6</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">M2</span><div class="recipe-title">Batido + sandwich atún-huevo</div></div><div class="recipe-body"><b>Batido:</b> 25 g whey + 250 ml leche desnatada. <b>Sandwich:</b> 1 tostada + 1 lata atún natural + 1 huevo cocido + lechuga + tomate. <b>Sin mayonesa.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">10</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">M3</span><div class="recipe-title">Batido + arroz con leche proteico</div></div><div class="recipe-body"><b>Batido rápido:</b> 25 g whey + agua + ½ plátano. <b>Bol:</b> 40 g arroz cocido + 200 ml leche desnatada + canela + 1 scoop whey. <b>Sin pasas.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">440</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">6</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">M4</span><div class="recipe-title">Batido + tortita rápida</div></div><div class="recipe-body"><b>Batido:</b> 25 g whey + 200 ml leche desnatada + ½ plátano. 1 tortita (20 g avena + 2 claras) con 100 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">430</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">40</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">7</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">M5</span><div class="recipe-title">Batido + wrap de pollo</div></div><div class="recipe-body"><b>Batido:</b> 25 g whey + 200 ml leche desnatada. Wrap pequeño (40 g) + 70 g pollo plancha + tomate + 10 g hummus. <b>Sin aguacate.</b></div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">9</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">M6</span><div class="recipe-title">Batido + tostada queso-pavo</div></div><div class="recipe-body"><b>Batido:</b> 25 g whey + 250 ml leche desnatada + ½ plátano. 1 tostada integral + 60 g queso fresco batido + 40 g pavo + tomate + orégano.</div><div class="macros"><div class="macro kcal"><div class="macro-value">450</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">48</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">7</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="day-divider run">Domingo (≤30 min post-tirada) <small>~400 kcal · 40 P · 50 CH · 5 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">POST-1</span><div class="recipe-title">Batido recovery clásico</div></div><div class="recipe-body">30 g whey + 200 ml leche desnatada + 1 plátano + 10 g miel.</div><div class="macros"><div class="macro kcal"><div class="macro-value">400</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">35</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">55</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">4</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">POST-2</span><div class="recipe-title">Bowl rápido proteico</div></div><div class="recipe-body">200 g yogur griego 0% + 1 scoop whey + 1 plátano + 30 g avena + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">400</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">50</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">4</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code run">POST-3</span><div class="recipe-title">Sándwich rápido + batido</div></div><div class="recipe-body">1 tostada + 60 g pavo + 1 huevo cocido + batido (25 g whey + 250 ml leche desnatada).</div><div class="macros"><div class="macro kcal"><div class="macro-value">400</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">8</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="tip-box">
+      <b>Durante la tirada de domingo (cada 35-40 min):</b> 1 gel deportivo (~100 kcal · 25 g CH) o 3 dátiles. Máximo 1-2 geles en total. Electrolitos en agua.
+    </div>
+  </div>
+
+  <!-- CENA -->
+  <div class="content" id="cena">
+    <div class="tab-header">
+      <h2>Cena — 21:00</h2>
+      <p>Postre lácteo desnatado = caseína nocturna. Mantener.</p>
+    </div>
+
+    <div class="day-divider gym">Día gym <small>~550 kcal · 42 P · 45 CH · 20 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N1</span><div class="recipe-title">Salmón con boniato (Cosori)</div></div><div class="recipe-body">120 g salmón Cosori 190° 12' + 150 g boniato asado + ensalada verde + 5 ml AOVE. <b>Sin aguacate. Postre:</b> 150 g yogur griego 0% + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">550</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">40</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">22</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N2</span><div class="recipe-title">Tortilla espinacas con patata</div></div><div class="recipe-body">2 huevos + 2 claras + 100 g espinacas + 15 g feta + 150 g patata cocida + tomate. <b>Postre:</b> 100 g cottage + frutos rojos.</div><div class="macros"><div class="macro kcal"><div class="macro-value">520</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">42</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">20</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N3</span><div class="recipe-title">Pechuga rellena (Cosori)</div></div><div class="recipe-body">150 g pechuga rellena queso fresco + jamón Cosori 180° 18' + 70 g cuscús crudo + verduras asadas. <b>Postre:</b> 150 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">550</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">50</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">15</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N4</span><div class="recipe-title">Wok gambas y tofu</div></div><div class="recipe-body">120 g gambas + 70 g tofu firme + brócoli + pimiento + 40 g arroz crudo + soja + sésamo. <b>Postre:</b> 200 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">520</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">40</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">15</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N5</span><div class="recipe-title">Pizza proteica casera</div></div><div class="recipe-body"><b>Base:</b> 50 g harina integral + 60 g yogur griego. <b>Toppings:</b> tomate + 60 g mozzarella ligera + 80 g pollo + orégano + ensalada. <b>Postre:</b> 150 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">550</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">16</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N6</span><div class="recipe-title">Lubina con verduras (Cosori)</div></div><div class="recipe-body">180 g lubina Cosori 180° 15' limón y ajo + 100 g patata panadera + pimientos asados + 5 ml AOVE. <b>Postre:</b> 150 g cottage + arándanos.</div><div class="macros"><div class="macro kcal"><div class="macro-value">520</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">45</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">20</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N7</span><div class="recipe-title">Crema calabacín + salmón ahumado</div></div><div class="recipe-body">Crema casera calabacín (300 ml) + 1 tostada + 80 g salmón ahumado. <b>Sin aguacate ni huevo extra. Postre:</b> 150 g yogur griego 0% + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">520</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">40</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">30</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">22</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code">N8</span><div class="recipe-title">Cena rápida con tortilla</div></div><div class="recipe-body">Tortilla 2 huevos + 2 claras + 60 g pavo + tomate. <b>Sin tostada. Postre:</b> 250 g yogur griego 0% + 5 g miel + 5 g nueces.</div><div class="macros"><div class="macro kcal"><div class="macro-value">500</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">30</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="day-divider rest">Día descanso <small>~600 kcal · 50 P · 45 CH · 22 G</small></div>
+    <div class="recipes">
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">NDC1</span><div class="recipe-title">Lubina con boniato</div></div><div class="recipe-body">180 g lubina + 130 g boniato asado + verduras + 5 ml AOVE. <b>Postre:</b> 200 g cottage + arándanos.</div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">48</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">50</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">20</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">NDC2</span><div class="recipe-title">Pechuga rellena con cuscús</div></div><div class="recipe-body">160 g pechuga rellena queso fresco + 60 g cuscús crudo + verduras asadas. <b>Postre:</b> 200 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">620</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">55</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">50</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">NDC3</span><div class="recipe-title">Tortilla cargada con patata</div></div><div class="recipe-body">3 huevos + 2 claras + 100 g espinacas + 25 g feta + 130 g patata + tomate. <b>Postre:</b> 200 g cottage + frutos rojos.</div><div class="macros"><div class="macro kcal"><div class="macro-value">610</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">52</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">25</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">NDC4</span><div class="recipe-title">Pizza proteica grande</div></div><div class="recipe-body">50 g harina integral + 80 g yogur griego (base) + tomate + 70 g mozzarella ligera + 100 g pollo + orégano + ensalada. <b>Postre:</b> 150 g yogur griego 0%.</div><div class="macros"><div class="macro kcal"><div class="macro-value">620</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">55</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">45</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">NDC5</span><div class="recipe-title">Wok gambas con tofu</div></div><div class="recipe-body">150 g gambas + 80 g tofu firme + brócoli + pimientos + 30 g arroz crudo + soja baja sal + sésamo. <b>Postre:</b> 200 g yogur griego 0% + canela.</div><div class="macros"><div class="macro kcal"><div class="macro-value">600</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">55</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">40</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">18</div><div class="macro-label">G</div></div></div></div>
+      <div class="recipe"><div class="recipe-header"><span class="recipe-code rest">NDC6</span><div class="recipe-title">Salmón con espárragos</div></div><div class="recipe-body">150 g salmón al horno + 200 g espárragos trigueros + 100 g patata cocida + 5 ml AOVE. <b>Postre:</b> 150 g cottage + frutos rojos.</div><div class="macros"><div class="macro kcal"><div class="macro-value">610</div><div class="macro-label">kcal</div></div><div class="macro p"><div class="macro-value">50</div><div class="macro-label">P</div></div><div class="macro c"><div class="macro-value">35</div><div class="macro-label">CH</div></div><div class="macro g"><div class="macro-value">26</div><div class="macro-label">G</div></div></div></div>
+    </div>
+
+    <div class="tip-box">
+      <b>Cena del domingo:</b> usa cualquiera de las 6 primeras del día gym (N1-N6) a porción normal. No subir cantidades aunque hayas corrido.
+    </div>
+  </div>
+
+  <!-- REGLAS -->
+  <div class="content" id="reglas">
+    <div class="tab-header">
+      <h2>Reglas no negociables · 4 semanas</h2>
+      <p>Estas son las que evitan que el déficit se diluya. Aplican todos los días.</p>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule"><b>1. Pesa todo en seco.</b> Arroz/pasta/avena/lentejas siempre en gramos crudos. Carne y pescado pesados crudos o cocidos.</div>
+      <div class="rule"><b>2. AOVE con cuchara dosificadora.</b> Máximo 15 ml/día (3 cucharaditas), ya incluidas en recetas. Nada de "un chorrito".</div>
+      <div class="rule"><b>3. Mantequilla de cacahuete: 0 g.</b> Fuera durante el cut. Es la fuga calórica más fácil de descontrolar.</div>
+      <div class="rule"><b>4. Frutos secos: solo gramos exactos.</b> Lo que indique la receta (5-10 g). Cero picoteo libre.</div>
+      <div class="rule"><b>5. Lácteos siempre desnatados.</b> Leche 0%, yogur griego 0%, cottage. Cero lácteos enteros.</div>
+      <div class="rule"><b>6. Alcohol: 0.</b> Cada cerveza son 150 kcal sin nutriente. Una arruina el déficit del día.</div>
+      <div class="rule"><b>7. Salsas comerciales: fuera.</b> Kétchup, mayonesa, salsas envasadas. Sí: soja baja en sal, mostaza, especias.</div>
+      <div class="rule"><b>8. Frutas máximo 2/día</b> en gym, 3/día en domingo. Las del plan ya están contadas.</div>
+      <div class="rule"><b>9. Hidratación: 2,5-3 L agua/día.</b> La sed se confunde con hambre. Café solo o con leche desnatada.</div>
+      <div class="rule"><b>10. Bebidas con calorías: 0.</b> Refrescos solo zero. Cero zumos comprados (sí los naturales contados del domingo).</div>
+    </div>
+
+    <div class="tip-box" style="margin-top: 25px;">
+      <b>Métricas semanales:</b><br>
+      • <b>Peso</b>: lunes y jueves, en ayunas, después de orinar, antes del desayuno.<br>
+      • <b>Cintura</b>: solo los lunes, a la altura del ombligo, relajado.<br>
+      • <b>Foto</b>: lunes en ropa interior, mismo sitio y luz.<br>
+      • Si en 2 semanas no bajas ≥0,5 kg: ajustar −150 kcal/día más.<br>
+      • Si bajas >1 kg/semana: estás cortando demasiado, sumar 100 kcal a la comida.
+    </div>
+
+    <div class="tip-box warn">
+      <b>Suplementación (sin cambios):</b> Whey 30-40 g (post-entreno o desayuno) · Creatina 5 g/día (mantén, el agua intramuscular es buena) · Vit D3 2.000 UI con comida grasa · Omega-3 EPA+DHA 2 g/día · Magnesio bisglicinato 300 mg por la noche · Electrolitos en la tirada de domingo.
+    </div>
+
+    <div class="tip-box">
+      <b>Por qué este plan funcionará:</b> el de abril estaba calibrado para hipertrofia con +500 kcal/día sobre tu gasto estimado, pero con tu actividad real (sin pasos extra fuera de gym) el TDEE era ~2.290 kcal, no 2.500-2.600. Resultado: superávit real de +600 kcal/día → 2,5 kg en 15 días. A los 51 años, con 13% grasa y 67 kg, la ganancia muscular máxima realista es 1-2 kg/año (~100 kcal de superávit). Primero recuperas los 65 kg, luego retomas lean bulk con solo +100-150 kcal sobre 2.300 reales.
+    </div>
+  </div>
+
+  <footer>
+    <b>Plan Cut Ligero · 22-may-2026</b> · Déficit ~290 kcal/día · Duración 4 semanas · Reevaluar 19-jun-2026<br>
+    30 recetas distintas · Mantiene 2,1 g/kg proteína para preservar músculo · Vuelta a lean bulk con +100-150 kcal solo cuando peses 65 kg
+  </footer>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.content');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(target).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
