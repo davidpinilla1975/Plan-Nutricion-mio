@@ -200,6 +200,85 @@ Mismas 6 opciones recomendadas del día gym **a porción de día gym** (no subir
 - **Si en 2 semanas no bajas ≥0,5 kg**: ajustar −150 kcal/día más.
 - **Si bajas >1 kg/semana**: estás cortando demasiado, sumar 100 kcal a comida.
 
+## Rutina de Fuerza · 4 días · Split Torso / Pierna
+
+> **Objetivo en cut**: mantener la fuerza y la masa muscular mientras perdemos grasa. No buscar PRs; priorizar técnica y volumen moderado.
+> **Tempo**: 2-1-2 (excéntrica-pausa-concéntrica). Descanso entre series: 60-90 s (ejercicios normales), 90-120 s (compuestos pesados), 0 s entre ejercicios de una superserie.
+> **Aeróbico**: 30 min post-fuerza (cinta inclinada 6% a 5,5-6 km/h o elíptica HR 125-140). No correr los días de gym para proteger articulaciones.
+
+---
+
+### LUNES — Torso A (empuje + tirón)
+
+| # | Ejercicio | Series × Reps | Notas |
+|---|---|---|---|
+| 1 | **Press banca mancuernas** | 4 × 8-10 | Peso moderado, rango completo |
+| 2 | **Dominadas** (agarre prono) | 4 × 6-10 | Peso corporal; si haces +10, añadir lastre 5 kg |
+| 3a | **🔁 Superserie:** Press militar mancuernas | 3 × 10 | Sin pausa entre 3a y 3b |
+| 3b | Remo con mancuerna a 1 brazo | 3 × 10/lado | |
+| 4a | **🔁 Superserie:** Flexiones | 3 × 12-15 | Variante: pies elevados si <15 es fácil |
+| 4b | Face pull en polea | 3 × 15 | Salud de hombro, peso ligero |
+| 5a | **🔁 Superserie:** Curl bíceps mancuernas | 3 × 12 | Sin pausa entre 5a y 5b |
+| 5b | Extensión tríceps polea (cuerda) | 3 × 12 | |
+
+---
+
+### MARTES — Pierna A (cuádriceps + glúteo)
+
+| # | Ejercicio | Series × Reps | Notas |
+|---|---|---|---|
+| 1 | **Sentadilla barra** | 4 × 8-10 | Profundidad paralela mínimo |
+| 2 | **Prensa inclinada** | 3 × 10-12 | Pies altos para más glúteo |
+| 3a | **🔁 Superserie:** Zancadas caminando (mancuernas) | 3 × 10/pierna | Sin pausa entre 3a y 3b |
+| 3b | Extensión de cuádriceps (máquina) | 3 × 12 | Último tercio del rango, apretando |
+| 4 | **Hip thrust barra** | 3 × 12 | Pausa 2 s arriba |
+| 5a | **🔁 Superserie:** Elevación de gemelos (máquina) | 4 × 15 | Sin pausa entre 5a y 5b |
+| 5b | Crunch en polea o plancha | 3 × 15 / 45 s | Core: alternar crunch y plancha cada semana |
+
+---
+
+### JUEVES — Torso B (tirón + empuje)
+
+| # | Ejercicio | Series × Reps | Notas |
+|---|---|---|---|
+| 1 | **Dominadas** (agarre supino / chin-ups) | 4 × 6-10 | Más bíceps que el lunes |
+| 2 | **Press inclinado mancuernas** (30°) | 4 × 10 | Pectoral superior |
+| 3a | **🔁 Superserie:** Remo en polea baja (agarre estrecho) | 3 × 10 | Sin pausa entre 3a y 3b |
+| 3b | Aperturas inclinadas mancuernas | 3 × 12 | Peso ligero, estiramiento |
+| 4a | **🔁 Superserie:** Flexiones diamante | 3 × 10-12 | Tríceps + pectoral interno |
+| 4b | Pull-over mancuerna | 3 × 12 | Dorsal + serrato |
+| 5a | **🔁 Superserie:** Curl martillo | 3 × 12 | Sin pausa entre 5a y 5b |
+| 5b | Fondos en paralelas o press francés | 3 × 10-12 | Paralelas si hay fuerza; si no, press francés |
+
+---
+
+### VIERNES — Pierna B (isquiotibiales + glúteo + unilateral)
+
+| # | Ejercicio | Series × Reps | Notas |
+|---|---|---|---|
+| 1 | **Peso muerto rumano (barra)** | 4 × 8-10 | Isquiotibiales, no redondear lumbar |
+| 2 | **Sentadilla búlgara (mancuernas)** | 3 × 10/pierna | Unilateral: corrige asimetrías |
+| 3a | **🔁 Superserie:** Curl femoral tumbado (máquina) | 3 × 12 | Sin pausa entre 3a y 3b |
+| 3b | Puente de glúteo a 1 pierna | 3 × 12/lado | Peso corporal o disco en cadera |
+| 4a | **🔁 Superserie:** Abductores (máquina) | 3 × 15 | Sin pausa entre 4a y 4b |
+| 4b | Aductores (máquina) | 3 × 15 | |
+| 5a | **🔁 Superserie:** Elevación de gemelos sentado | 4 × 15 | Sin pausa entre 5a y 5b |
+| 5b | Plancha lateral + crunch bicicleta | 3 × 30 s + 15 | Core oblicuo |
+
+---
+
+### Progresión semanal en cut
+
+| Semana | Volumen | Intensidad | Objetivo |
+|---|---|---|---|
+| 1-2 | 100% (lo descrito arriba) | RPE 7-8 | Adaptación, asentar técnica |
+| 3 | 100% | RPE 8 | Mantener cargas |
+| 4 | 75% (quitar 1 serie a cada ejercicio) | RPE 6-7 | Deload: recuperación antes de lean bulk |
+
+> **Regla clave**: si una semana no puedes mantener las cargas de la anterior, **no bajes las cargas, baja 1 serie por ejercicio**. En cut es normal perder algo de volumen pero no deberías perder fuerza significativa con este déficit moderado (−300 kcal).
+
+---
+
 ## Suplementación (sin cambios)
 
 - Whey: 30-40 g (post-entreno o desayuno)
