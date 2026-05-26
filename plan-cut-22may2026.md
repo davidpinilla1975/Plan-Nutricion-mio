@@ -200,82 +200,91 @@ Mismas 6 opciones recomendadas del día gym **a porción de día gym** (no subir
 - **Si en 2 semanas no bajas ≥0,5 kg**: ajustar −150 kcal/día más.
 - **Si bajas >1 kg/semana**: estás cortando demasiado, sumar 100 kcal a comida.
 
-## Rutina de Fuerza · 4 días · Split Torso / Pierna
+## Rutina de Fuerza · Mesociclo 2 + Mejoras · Upper/Lower Split
 
-> **Objetivo en cut**: mantener la fuerza y la masa muscular mientras perdemos grasa. No buscar PRs; priorizar técnica y volumen moderado.
-> **Tempo**: 2-1-2 (excéntrica-pausa-concéntrica). Descanso entre series: 60-90 s (ejercicios normales), 90-120 s (compuestos pesados), 0 s entre ejercicios de una superserie.
-> **Aeróbico**: 30 min post-fuerza (cinta inclinada 6% a 5,5-6 km/h o elíptica HR 125-140). No correr los días de gym para proteger articulaciones.
-
----
-
-### LUNES — Torso A (empuje + tirón)
-
-| # | Ejercicio | Series × Reps | Notas |
-|---|---|---|---|
-| 1 | **Press banca mancuernas** | 4 × 8-10 | Peso moderado, rango completo |
-| 2 | **Dominadas** (agarre prono) | 4 × 6-10 | Peso corporal; si haces +10, añadir lastre 5 kg |
-| 3a | **🔁 Superserie:** Press militar mancuernas | 3 × 10 | Sin pausa entre 3a y 3b |
-| 3b | Remo con mancuerna a 1 brazo | 3 × 10/lado | |
-| 4a | **🔁 Superserie:** Flexiones | 3 × 12-15 | Variante: pies elevados si <15 es fácil |
-| 4b | Face pull en polea | 3 × 15 | Salud de hombro, peso ligero |
-| 5a | **🔁 Superserie:** Curl bíceps mancuernas | 3 × 12 | Sin pausa entre 5a y 5b |
-| 5b | Extensión tríceps polea (cuerda) | 3 × 12 | |
+> **Base**: Mesociclo 2 generado el 11-may-2026, con cargas calculadas desde tus 12 sesiones del meso 1.
+> **Mejoras incorporadas**: dominadas, flexiones y superseries integradas en los días de volumen (B).
+> **Frecuencia**: 4 días/sem (Lunes / Martes / Jueves / Viernes). Aeróbico: 30 min post-fuerza.
+> **Convención de pesos**: barra libre = solo discos (sin contar barra 20 kg). Máquinas selectoras = resistencia real. Máquinas con discos = solo discos añadidos.
 
 ---
 
-### MARTES — Pierna A (cuádriceps + glúteo)
+### LUNES — Upper A (Fuerza)
 
-| # | Ejercicio | Series × Reps | Notas |
-|---|---|---|---|
-| 1 | **Sentadilla barra** | 4 × 8-10 | Profundidad paralela mínimo |
-| 2 | **Prensa inclinada** | 3 × 10-12 | Pies altos para más glúteo |
-| 3a | **🔁 Superserie:** Zancadas caminando (mancuernas) | 3 × 10/pierna | Sin pausa entre 3a y 3b |
-| 3b | Extensión de cuádriceps (máquina) | 3 × 12 | Último tercio del rango, apretando |
-| 4 | **Hip thrust barra** | 3 × 12 | Pausa 2 s arriba |
-| 5a | **🔁 Superserie:** Elevación de gemelos (máquina) | 4 × 15 | Sin pausa entre 5a y 5b |
-| 5b | Crunch en polea o plancha | 3 × 15 / 45 s | Core: alternar crunch y plancha cada semana |
+| # | Ejercicio | Series × Reps | Carga (S5) | Descanso | Notas |
+|---|---|---|---|---|---|
+| 1 | Press banca con barra | 4 × 5-6 | **55 kg** | 2.5 min | Fuerza pura. Escápulas retraídas, no rebotar |
+| 2 | Remo Pendlay con barra | 4 × 6-8 | **32,5 kg** | 2 min | Torso ~45°, tirar hacia ombligo |
+| 3 | Press militar con barra | 4 × 6 | **30 kg discos** (50 real) | 2 min | De pie, core activado |
+| 4 | **Dominadas agarre prono** | 3 × 6-8 | Peso corporal (67 kg) | 90 s | **NUEVO**: reemplaza jalón al pecho. Cadena cerrada > polea. Si no llegas a 6, asistidas con banda |
+| 5 | Elevaciones laterales | 3 × 12-15 | **14 kg** | 60 s | Codo flexionado, sin balanceo |
+| 6 | Curl bíceps mancuernas alterno | 3 × 10 | **14 kg/mano** | 60 s | |
+| 7 | Press francés barra EZ | 3 × 10 | **24 kg** | 60 s | Codos fijos, bajar a la frente |
 
----
-
-### JUEVES — Torso B (tirón + empuje)
-
-| # | Ejercicio | Series × Reps | Notas |
-|---|---|---|---|
-| 1 | **Dominadas** (agarre supino / chin-ups) | 4 × 6-10 | Más bíceps que el lunes |
-| 2 | **Press inclinado mancuernas** (30°) | 4 × 10 | Pectoral superior |
-| 3a | **🔁 Superserie:** Remo en polea baja (agarre estrecho) | 3 × 10 | Sin pausa entre 3a y 3b |
-| 3b | Aperturas inclinadas mancuernas | 3 × 12 | Peso ligero, estiramiento |
-| 4a | **🔁 Superserie:** Flexiones diamante | 3 × 10-12 | Tríceps + pectoral interno |
-| 4b | Pull-over mancuerna | 3 × 12 | Dorsal + serrato |
-| 5a | **🔁 Superserie:** Curl martillo | 3 × 12 | Sin pausa entre 5a y 5b |
-| 5b | Fondos en paralelas o press francés | 3 × 10-12 | Paralelas si hay fuerza; si no, press francés |
+> Finalizador opcional: Superserie curl + extensión polea · 2 × 15
 
 ---
 
-### VIERNES — Pierna B (isquiotibiales + glúteo + unilateral)
+### MARTES — Lower A (Fuerza)
 
-| # | Ejercicio | Series × Reps | Notas |
-|---|---|---|---|
-| 1 | **Peso muerto rumano (barra)** | 4 × 8-10 | Isquiotibiales, no redondear lumbar |
-| 2 | **Sentadilla búlgara (mancuernas)** | 3 × 10/pierna | Unilateral: corrige asimetrías |
-| 3a | **🔁 Superserie:** Curl femoral tumbado (máquina) | 3 × 12 | Sin pausa entre 3a y 3b |
-| 3b | Puente de glúteo a 1 pierna | 3 × 12/lado | Peso corporal o disco en cadera |
-| 4a | **🔁 Superserie:** Abductores (máquina) | 3 × 15 | Sin pausa entre 4a y 4b |
-| 4b | Aductores (máquina) | 3 × 15 | |
-| 5a | **🔁 Superserie:** Elevación de gemelos sentado | 4 × 15 | Sin pausa entre 5a y 5b |
-| 5b | Plancha lateral + crunch bicicleta | 3 × 30 s + 15 | Core oblicuo |
+| # | Ejercicio | Series × Reps | Carga (S5) | Descanso | Notas |
+|---|---|---|---|---|---|
+| 1 | Sentadilla con pausa (1 s abajo) | 4 × 6 | **40 kg** | 2.5 min | La pausa elimina rebote. Profundidad paralela |
+| 2 | Peso muerto rumano con barra | 4 × 8 | **50 kg discos** (70 real) | 2 min | Cadera atrás, foco isquios |
+| 3 | Prensa 45° | 3 × 10 | RPE 7 (~120 kg) | 90 s | Cuádriceps + glúteo |
+| 4 | Curl femoral tumbado | 3 × 12 | **40 kg** | 60 s | Cadera pegada al banco |
+| 5 | Hip thrust con barra | 4 × 10 | **40 kg** | 90 s | Pausa 1 s arriba |
+| 6 | Gemelos de pie máquina | 4 × 12 | **35 kg** | 60 s | Rango completo, pausa abajo |
+| 7 | Plancha prona | 3 × 60 s | — | 45 s | |
+
+> Finalizador opcional: Dead bug · 2 × 10 cada lado
 
 ---
 
-### Progresión semanal en cut
+### JUEVES — Upper B (Volumen) — con dominadas, flexiones y superseries
 
-| Semana | Volumen | Intensidad | Objetivo |
-|---|---|---|---|
-| 1-2 | 100% (lo descrito arriba) | RPE 7-8 | Adaptación, asentar técnica |
-| 3 | 100% | RPE 8 | Mantener cargas |
-| 4 | 75% (quitar 1 serie a cada ejercicio) | RPE 6-7 | Deload: recuperación antes de lean bulk |
+| # | Ejercicio | Series × Reps | Carga (S5) | Descanso | Notas |
+|---|---|---|---|---|---|
+| 1 | **Dominadas supinas (chin-ups)** | 3 × 6-10 | Peso corporal | 90 s | **NUEVO**: tirón vertical con más bíceps. Si llegas a 10, lastre 5 kg |
+| 2 | Press inclinado con barra (30°) | 4 × 8 | **40 kg** | 90 s | |
+| 3a | **Superserie:** Remo polea baja sentado | 3 × 10 | **52 kg** | 0 s | **NUEVO formato**: superserie empuje-tirón |
+| 3b | Cruces en polea | 3 × 12-15 | RPE 7 | 60 s | Última serie rest-pause desde S6 |
+| 4a | **Superserie:** Flexiones | 3 × 12-15 | Peso corporal | 0 s | **NUEVO**: empuje horizontal sin carga axial. Pies elevados si <15 es fácil |
+| 4b | Face pull polea alta | 3 × 15 | RPE 6 | 60 s | Salud del manguito + postura |
+| 5 | Pullover con mancuerna | 3 × 12 | **24 kg** | 60 s | Estiramiento dorsal y pectoral |
+| 6a | **Superserie:** Curl martillo mancuernas | 3 × 12 | **15 kg/mano** | 0 s | **NUEVO formato**: superserie bíceps-tríceps |
+| 6b | Extensiones tríceps cuerda | 3 × 12 | **15 kg** | 60 s | Abrir cuerda al final |
 
-> **Regla clave**: si una semana no puedes mantener las cargas de la anterior, **no bajes las cargas, baja 1 serie por ejercicio**. En cut es normal perder algo de volumen pero no deberías perder fuerza significativa con este déficit moderado (−300 kcal).
+> Press hombros en máquina se elimina (el volumen de empuje ya viene de press inclinado + flexiones + cruces). Si echas de menos el deltoides: sube a 4 series las elevaciones laterales del lunes.
+
+---
+
+### VIERNES — Lower B (Volumen) — con superseries
+
+| # | Ejercicio | Series × Reps | Carga (S5) | Descanso | Notas |
+|---|---|---|---|---|---|
+| 1 | Peso muerto convencional | 4 × 5 | **80 kg** | 2.5 min | Fuerza máxima. Espalda neutra |
+| 2 | Sentadilla búlgara con mancuernas | 3 × 10/pierna | **16 kg/mano** | 90 s | Unilateral |
+| 3a | **Superserie:** Hack squat máquina | 3 × 12 | **25-30 kg discos** | 0 s | **NUEVO formato**: cuádriceps + isquio sin pausa |
+| 3b | Curl femoral sentado | 3 × 12 | **45 kg** | 60 s | Última serie rest-pause desde S6 |
+| 4 | Hip thrust unilateral | 3 × 10/lado | **10 kg** | 60 s | Mancuerna en pelvis |
+| 5a | **Superserie:** Gemelos sentado (sóleo) | 4 × 15 | **35 kg** | 0 s | **NUEVO formato**: gemelos + core sin pausa |
+| 5b | Pallof press en polea | 3 × 12/lado | **50 kg** | 45 s | Antirrotación |
+
+> Finalizador opcional: Sentadilla isométrica en pared · 2 × 45 s
+
+---
+
+### Progresión semanal (Mesociclo 2)
+
+| Semana | Fechas | Volumen | Intensidad | Rest-pause | Nota |
+|---|---|---|---|---|---|
+| 5 | 18-24 may | Plan tal cual | Cargas iniciales | **No** | Consolidar cambios y técnica nuevas variantes |
+| 6 | 25-31 may | +1 serie principales | +2,5 kg barras, +1-2 kg mancuernas | **Aplicar** (cruces J, femoral V) | Integrar dominadas y flexiones |
+| 7 | 1-7 jun | Igual S6 | +2,5 kg si técnica limpia | **Aplicar** — semana de mayor estímulo | Empujar dentro del control |
+| 8 | 8-14 jun | **Descarga**: −1 serie cada ejercicio | −10-15% carga | **Retirar** | Recuperación antes de lean bulk |
+
+> **Regla clave**: si no mantienes las cargas de la semana anterior, no bajes peso — baja 1 serie por ejercicio.
 
 ---
 
